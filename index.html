@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Outils — Guitarisation™</title>
+  <link rel="icon" type="image/svg+xml" href="app-icon.svg">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -237,6 +239,8 @@
     .illus-metronome { background: linear-gradient(150deg, #fefce8 0%, #fef3c7 100%); }
     .illus-loop      { background: linear-gradient(150deg, #101010 0%, #1c1c1c 100%); }
     .illus-fretboard { background: linear-gradient(150deg, #f5efe4 0%, #ede5d8 100%); }
+    .illus-accords   { background: linear-gradient(150deg, #f0f9ff 0%, #e0f2fe 100%); }
+    .illus-tabs      { background: linear-gradient(150deg, #1a2035 0%, #232d45 100%); }
 
     .card-body {
       padding: 18px 20px 22px;
@@ -256,6 +260,18 @@
       letter-spacing: -0.3px; color: var(--dark);
       margin-bottom: 7px; line-height: 1.2;
       display: flex; align-items: center; gap: 8px;
+    }
+
+    .badge-beta {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 8px;
+      background: #fff7e6;
+      border: 1.5px solid rgba(212,160,23,0.35);
+      border-radius: 6px;
+      font-size: 10px; font-weight: 700;
+      letter-spacing: 0.8px; text-transform: uppercase;
+      color: var(--accent);
+      flex-shrink: 0;
     }
 
     .card-desc {
@@ -489,6 +505,141 @@
           </a>
         </article>
 
+        <!-- BANQUE D'ACCORDS -->
+        <article class="site-card">
+          <a href="https://accords.guitarisation.fr" class="card-link-wrap">
+            <div class="card-illus illus-accords">
+              <svg viewBox="0 0 320 172" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <!--
+                  Diagrammes exacts (frets 0-indexés, strings E-A-D-G-B-e) :
+                  Am  : x 0 2 2 1 0  → dots: D@f2, G@f2, B@f1 ; open: A,e ; muted: E
+                  G   : 3 2 0 0 0 3  → dots: E@f3, A@f2, e@f3 ; open: D,G,B
+                  C   : x 3 2 0 1 0  → dots: A@f3, D@f2, B@f1 ; open: G,e ; muted: E
+                  Coords locales (dans chaque groupe translate) :
+                    strGap=11, strings x = 10,21,32,43,54,65
+                    Nut à y=28 (trait épais), fretGap=13
+                    Fret lines: y=41,54,67,80
+                    Fret center: f1=34.5, f2=47.5, f3=60.5
+                    Marker (open/muted) y=20, dotR=5, markerR=3.5
+                -->
+                <defs>
+                  <filter id="f-acc" x="-40%" y="-40%" width="180%" height="180%">
+                    <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="rgba(0,0,0,0.10)"/>
+                  </filter>
+                </defs>
+
+                <!-- Card Am — arrière gauche -->
+                <g transform="translate(14,40)" opacity="0.6" filter="url(#f-acc)">
+                  <rect width="82" height="103" rx="11" fill="white"/>
+                  <text x="41" y="14" font-family="Inter,sans-serif" font-size="13" font-weight="900" fill="#111" text-anchor="middle">Am</text>
+                  <!-- Nut -->
+                  <line x1="10" y1="28" x2="65" y2="28" stroke="#111" stroke-width="2.5" stroke-linecap="round"/>
+                  <!-- Strings -->
+                  <line x1="10" y1="28" x2="10" y2="80" stroke="#d1d5db" stroke-width="0.8"/>
+                  <line x1="21" y1="28" x2="21" y2="80" stroke="#d1d5db" stroke-width="0.8"/>
+                  <line x1="32" y1="28" x2="32" y2="80" stroke="#d1d5db" stroke-width="0.8"/>
+                  <line x1="43" y1="28" x2="43" y2="80" stroke="#d1d5db" stroke-width="0.8"/>
+                  <line x1="54" y1="28" x2="54" y2="80" stroke="#d1d5db" stroke-width="0.8"/>
+                  <line x1="65" y1="28" x2="65" y2="80" stroke="#d1d5db" stroke-width="0.8"/>
+                  <!-- Frets -->
+                  <line x1="10" y1="41" x2="65" y2="41" stroke="#e8e8e4" stroke-width="1"/>
+                  <line x1="10" y1="54" x2="65" y2="54" stroke="#e8e8e4" stroke-width="1"/>
+                  <line x1="10" y1="67" x2="65" y2="67" stroke="#e8e8e4" stroke-width="1"/>
+                  <line x1="10" y1="80" x2="65" y2="80" stroke="#e8e8e4" stroke-width="1"/>
+                  <!-- Muted E (str0 x=10) -->
+                  <line x1="7" y1="17" x2="13" y2="23" stroke="#9ca3af" stroke-width="1.5" stroke-linecap="round"/>
+                  <line x1="13" y1="17" x2="7" y2="23" stroke="#9ca3af" stroke-width="1.5" stroke-linecap="round"/>
+                  <!-- Open A (str1 x=21) -->
+                  <circle cx="21" cy="20" r="3.5" fill="none" stroke="#6b7280" stroke-width="1.5"/>
+                  <!-- Open e (str5 x=65) -->
+                  <circle cx="65" cy="20" r="3.5" fill="none" stroke="#6b7280" stroke-width="1.5"/>
+                  <!-- Dot D@f2 (str2 x=32) -->
+                  <circle cx="32" cy="47" r="5" fill="#111"/>
+                  <!-- Dot G@f2 (str3 x=43) -->
+                  <circle cx="43" cy="47" r="5" fill="#111"/>
+                  <!-- Dot B@f1 (str4 x=54) -->
+                  <circle cx="54" cy="34" r="5" fill="#111"/>
+                </g>
+
+                <!-- Card G — avant centre -->
+                <g transform="translate(119,28)" filter="url(#f-acc)">
+                  <rect width="82" height="103" rx="11" fill="white"/>
+                  <text x="41" y="14" font-family="Inter,sans-serif" font-size="13" font-weight="900" fill="#111" text-anchor="middle">G</text>
+                  <!-- Nut -->
+                  <line x1="10" y1="28" x2="65" y2="28" stroke="#111" stroke-width="2.5" stroke-linecap="round"/>
+                  <!-- Strings -->
+                  <line x1="10" y1="28" x2="10" y2="80" stroke="#d1d5db" stroke-width="0.8"/>
+                  <line x1="21" y1="28" x2="21" y2="80" stroke="#d1d5db" stroke-width="0.8"/>
+                  <line x1="32" y1="28" x2="32" y2="80" stroke="#d1d5db" stroke-width="0.8"/>
+                  <line x1="43" y1="28" x2="43" y2="80" stroke="#d1d5db" stroke-width="0.8"/>
+                  <line x1="54" y1="28" x2="54" y2="80" stroke="#d1d5db" stroke-width="0.8"/>
+                  <line x1="65" y1="28" x2="65" y2="80" stroke="#d1d5db" stroke-width="0.8"/>
+                  <!-- Frets -->
+                  <line x1="10" y1="41" x2="65" y2="41" stroke="#e8e8e4" stroke-width="1"/>
+                  <line x1="10" y1="54" x2="65" y2="54" stroke="#e8e8e4" stroke-width="1"/>
+                  <line x1="10" y1="67" x2="65" y2="67" stroke="#e8e8e4" stroke-width="1"/>
+                  <line x1="10" y1="80" x2="65" y2="80" stroke="#e8e8e4" stroke-width="1"/>
+                  <!-- Open D (str2 x=32) -->
+                  <circle cx="32" cy="20" r="3.5" fill="none" stroke="#6b7280" stroke-width="1.5"/>
+                  <!-- Open G (str3 x=43) -->
+                  <circle cx="43" cy="20" r="3.5" fill="none" stroke="#6b7280" stroke-width="1.5"/>
+                  <!-- Open B (str4 x=54) -->
+                  <circle cx="54" cy="20" r="3.5" fill="none" stroke="#6b7280" stroke-width="1.5"/>
+                  <!-- Dot E@f3 (str0 x=10) -->
+                  <circle cx="10" cy="60" r="5" fill="#111"/>
+                  <!-- Dot A@f2 (str1 x=21) -->
+                  <circle cx="21" cy="47" r="5" fill="#111"/>
+                  <!-- Dot e@f3 (str5 x=65) -->
+                  <circle cx="65" cy="60" r="5" fill="#111"/>
+                </g>
+
+                <!-- Card C — arrière droite -->
+                <g transform="translate(224,40)" opacity="0.6" filter="url(#f-acc)">
+                  <rect width="82" height="103" rx="11" fill="white"/>
+                  <text x="41" y="14" font-family="Inter,sans-serif" font-size="13" font-weight="900" fill="#111" text-anchor="middle">C</text>
+                  <!-- Nut -->
+                  <line x1="10" y1="28" x2="65" y2="28" stroke="#111" stroke-width="2.5" stroke-linecap="round"/>
+                  <!-- Strings -->
+                  <line x1="10" y1="28" x2="10" y2="80" stroke="#d1d5db" stroke-width="0.8"/>
+                  <line x1="21" y1="28" x2="21" y2="80" stroke="#d1d5db" stroke-width="0.8"/>
+                  <line x1="32" y1="28" x2="32" y2="80" stroke="#d1d5db" stroke-width="0.8"/>
+                  <line x1="43" y1="28" x2="43" y2="80" stroke="#d1d5db" stroke-width="0.8"/>
+                  <line x1="54" y1="28" x2="54" y2="80" stroke="#d1d5db" stroke-width="0.8"/>
+                  <line x1="65" y1="28" x2="65" y2="80" stroke="#d1d5db" stroke-width="0.8"/>
+                  <!-- Frets -->
+                  <line x1="10" y1="41" x2="65" y2="41" stroke="#e8e8e4" stroke-width="1"/>
+                  <line x1="10" y1="54" x2="65" y2="54" stroke="#e8e8e4" stroke-width="1"/>
+                  <line x1="10" y1="67" x2="65" y2="67" stroke="#e8e8e4" stroke-width="1"/>
+                  <line x1="10" y1="80" x2="65" y2="80" stroke="#e8e8e4" stroke-width="1"/>
+                  <!-- Muted E (str0 x=10) -->
+                  <line x1="7" y1="17" x2="13" y2="23" stroke="#9ca3af" stroke-width="1.5" stroke-linecap="round"/>
+                  <line x1="13" y1="17" x2="7" y2="23" stroke="#9ca3af" stroke-width="1.5" stroke-linecap="round"/>
+                  <!-- Open G (str3 x=43) -->
+                  <circle cx="43" cy="20" r="3.5" fill="none" stroke="#6b7280" stroke-width="1.5"/>
+                  <!-- Open e (str5 x=65) -->
+                  <circle cx="65" cy="20" r="3.5" fill="none" stroke="#6b7280" stroke-width="1.5"/>
+                  <!-- Dot A@f3 (str1 x=21) -->
+                  <circle cx="21" cy="60" r="5" fill="#111"/>
+                  <!-- Dot D@f2 (str2 x=32) -->
+                  <circle cx="32" cy="47" r="5" fill="#111"/>
+                  <!-- Dot B@f1 (str4 x=54) -->
+                  <circle cx="54" cy="34" r="5" fill="#111"/>
+                </g>
+
+                <!-- Label -->
+                <text x="160" y="166" font-family="Inter,sans-serif" font-size="9" font-weight="700"
+                      fill="#7cb9d8" text-anchor="middle" letter-spacing="1.5">BANQUE D'ACCORDS</text>
+              </svg>
+            </div>
+            <div class="card-body">
+              <span class="card-tag">Accords</span>
+              <h2 class="card-title">Banque d'accords <span class="badge-beta">⚠ Bêta</span></h2>
+              <p class="card-desc">Explorez plus de 80 accords avec diagrammes interactifs. Recherchez, filtrez et construisez vos progressions.</p>
+              <span class="card-cta">Visiter <span class="arrow">→</span></span>
+            </div>
+          </a>
+        </article>
+
         <!-- ACCORDEUR -->
         <article class="site-card">
           <a href="https://tuner.guitarisation.fr" class="card-link-wrap">
@@ -531,6 +682,68 @@
               <span class="card-tag">Accordage</span>
               <h2 class="card-title">Accordeur</h2>
               <p class="card-desc">Accordez votre guitare en temps réel grâce au microphone. Gestion du capodastre et références sonores intégrées.</p>
+              <span class="card-cta">Visiter <span class="arrow">→</span></span>
+            </div>
+          </a>
+        </article>
+
+        <!-- TABLATURES -->
+        <article class="site-card">
+          <a href="https://tabs.guitarisation.fr" class="card-link-wrap">
+            <div class="card-illus illus-tabs">
+              <svg viewBox="0 0 320 172" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <!-- TAB label -->
+                <text x="160" y="30" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="800"
+                      fill="rgba(212,160,23,0.7)" text-anchor="middle" letter-spacing="5">TAB</text>
+
+                <!-- Nut -->
+                <line x1="52" y1="46" x2="52" y2="130" stroke="rgba(255,255,255,0.55)" stroke-width="2.5" stroke-linecap="round"/>
+
+                <!-- 6 string lines (e B G D A E) -->
+                <line x1="52" y1="50"  x2="276" y2="50"  stroke="rgba(255,255,255,0.18)" stroke-width="0.8"/>
+                <line x1="52" y1="66"  x2="276" y2="66"  stroke="rgba(255,255,255,0.20)" stroke-width="1.0"/>
+                <line x1="52" y1="82"  x2="276" y2="82"  stroke="rgba(255,255,255,0.22)" stroke-width="1.2"/>
+                <line x1="52" y1="98"  x2="276" y2="98"  stroke="rgba(255,255,255,0.24)" stroke-width="1.4"/>
+                <line x1="52" y1="114" x2="276" y2="114" stroke="rgba(255,255,255,0.27)" stroke-width="1.7"/>
+                <line x1="52" y1="130" x2="276" y2="130" stroke="rgba(255,255,255,0.30)" stroke-width="2.0"/>
+
+                <!-- String labels -->
+                <text x="42" y="54"  font-family="Inter,system-ui,sans-serif" font-size="9" font-weight="600" fill="rgba(255,255,255,0.3)" text-anchor="middle">e</text>
+                <text x="42" y="70"  font-family="Inter,system-ui,sans-serif" font-size="9" font-weight="600" fill="rgba(255,255,255,0.3)" text-anchor="middle">B</text>
+                <text x="42" y="86"  font-family="Inter,system-ui,sans-serif" font-size="9" font-weight="600" fill="rgba(255,255,255,0.3)" text-anchor="middle">G</text>
+                <text x="42" y="102" font-family="Inter,system-ui,sans-serif" font-size="9" font-weight="600" fill="rgba(255,255,255,0.3)" text-anchor="middle">D</text>
+                <text x="42" y="118" font-family="Inter,system-ui,sans-serif" font-size="9" font-weight="600" fill="rgba(255,255,255,0.3)" text-anchor="middle">A</text>
+                <text x="42" y="134" font-family="Inter,system-ui,sans-serif" font-size="9" font-weight="600" fill="rgba(255,255,255,0.3)" text-anchor="middle">E</text>
+
+                <!-- Notes — lick pentatonique ascendant sur les 3 premières cordes -->
+                <!-- D: 7 -->
+                <circle cx="88"  cy="98"  r="9" fill="rgba(255,255,255,0.08)"/>
+                <text x="88"  y="102" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="rgba(255,255,255,0.55)" text-anchor="middle">7</text>
+                <!-- G: 5 -->
+                <circle cx="116" cy="82"  r="9" fill="rgba(255,255,255,0.08)"/>
+                <text x="116" y="86"  font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="rgba(255,255,255,0.55)" text-anchor="middle">5</text>
+                <!-- B: 5 -->
+                <circle cx="144" cy="66"  r="9" fill="rgba(255,255,255,0.08)"/>
+                <text x="144" y="70"  font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="rgba(255,255,255,0.6)" text-anchor="middle">5</text>
+                <!-- G: 7 (gold) -->
+                <circle cx="172" cy="82"  r="10" fill="rgba(212,160,23,0.22)"/>
+                <text x="172" y="86"  font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="#d4a017" text-anchor="middle">7</text>
+                <!-- B: 8 (gold) -->
+                <circle cx="204" cy="66"  r="10" fill="rgba(212,160,23,0.22)"/>
+                <text x="204" y="70"  font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" fill="#d4a017" text-anchor="middle">8</text>
+                <!-- e: 10 (gold, accent) -->
+                <circle cx="242" cy="50"  r="11" fill="rgba(232,194,58,0.28)"/>
+                <text x="242" y="54"  font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="800" fill="#e8c23a" text-anchor="middle">10</text>
+
+                <!-- PDF badge bas droite -->
+                <rect x="236" y="138" width="40" height="18" rx="5" fill="rgba(212,160,23,0.12)" stroke="rgba(212,160,23,0.25)" stroke-width="1"/>
+                <text x="256" y="151" font-family="Inter,system-ui,sans-serif" font-size="9" font-weight="800" fill="rgba(212,160,23,0.7)" text-anchor="middle" letter-spacing="1">PDF</text>
+              </svg>
+            </div>
+            <div class="card-body">
+              <span class="card-tag">Morceaux</span>
+              <h2 class="card-title">Tablatures</h2>
+              <p class="card-desc">Recherchez des tablatures et téléchargez-les au format PDF.</p>
               <span class="card-cta">Visiter <span class="arrow">→</span></span>
             </div>
           </a>
